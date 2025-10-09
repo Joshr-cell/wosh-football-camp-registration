@@ -186,11 +186,7 @@ with col2:
     total_players = df["Players Count"].sum() if total_regs > 0 else 0
     st.metric("Total Registered Teams", total_teams)
     st.metric("Total Players (sum)", total_players)
-
-    st.markdown("### By Age Group")
-    if total_regs > 0:
-        ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
-         st.markdown("### By Age Group")
+      st.markdown("### By Age Group")
     if total_regs > 0:
         ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
         fig, ax = plt.subplots()
@@ -201,6 +197,7 @@ with col2:
         st.pyplot(fig)
     else:
         st.info("No registrations yet")
+
 
 
     st.markdown("### Accommodation Breakdown")
