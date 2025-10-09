@@ -230,7 +230,7 @@ with col2:
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown("<div class='card'>", unsafe_allow_html=True)
-        st.subheader("🔐 Admin Tools")
+           st.subheader("🔐 Admin Tools")
 
     # Keep track of login state
     if "admin_access" not in st.session_state:
@@ -257,6 +257,7 @@ with col2:
 
         if st.button("🔒 Logout"):
             st.session_state.admin_access = False
+
 
     st.markdown("</div>", unsafe_allow_html=True)
 
