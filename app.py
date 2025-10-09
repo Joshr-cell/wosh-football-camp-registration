@@ -9,7 +9,7 @@ import pandas as pd
 import os
 
 # 🔑 Set your admin secret here
-ADMIN_SECRET = "woshadmin2025"  # <-- change this to your own code
+ADMIN_SECRET = "ole"  # <-- change this to your own code
 
 # ---------- CONFIG ----------
 st.set_page_config(page_title="WOSH Tournament Registration",
