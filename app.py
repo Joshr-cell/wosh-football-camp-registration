@@ -186,16 +186,6 @@ with col2:
     total_players = df["Players Count"].sum() if total_regs > 0 else 0
     st.metric("Total Registered Teams", total_teams)
     st.metric("Total Players (sum)", total_players)
-    st.markdown("### Accommodation Breakdown")
-    if total_regs > 0:
-        acc = df["Accommodation"].value_counts()
-        fig2, ax2 = plt.subplots()
-        acc.plot(kind="pie", autopct="%1.0f%%", ax=ax2)
-        ax2.set_ylabel("")
-        st.pyplot(fig2)
-    else:
-        st.info("No registrations yet")
-
     st.markdown("---")
     st.subheader("Admin Tools")
     if st.button("Reload Data"):
