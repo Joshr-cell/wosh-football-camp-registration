@@ -83,22 +83,22 @@ col1, col2 = st.columns([2, 1])
 
 with col1:
     with st.form("registration_form", clear_on_submit=False):
-        st.subheader("👤 Coach Information")
+        st.subheader("👤 TEAM INFORMATION ")
         coach_name = st.text_input("Full Name", max_chars=80)
         coach_email = st.text_input("Email")
         coach_phone = st.text_input("Phone Number (WhatsApp)")
         coaching_license = st.selectbox("Coaching License", ["None", "CAF D", "CAF C", "UEFA B", "UEFA A", "Other"])
-        experience = st.text_area("Coaching Experience (short)", height=80)
+        experience = st.text_area("ABOUT YOUR TEAM", height=80)
 
         st.subheader("🏆 Team Information")
         team_name = st.text_input("Team / School / Club Name")
-        age_group = st.selectbox("Age Group", ["U10", "U12", "U14", "U16"])
+        age_group = st.selectbox("Age Group", ["U10", "U12", "U14", "U16" "all categories" ])
         num_players = st.number_input("Number of Players", min_value=5, max_value=25, step=1, value=12)
-        captain_name = st.text_input("Team Captain Name")
+        captain_name = st.text_input("Team Captain Names")
         kit_home = st.text_input("Kit Color (Home)")
         kit_away = st.text_input("Kit Color (Away)")
 
-        st.markdown("📎 Upload Player List (CSV or XLSX with columns: Name, DOB, Position) — optional")
+        st.markdown("📎 Upload Players List (CSV or XLSX with columns: Name, DOB, Position) — optional")
         player_file = st.file_uploader("Player List", type=["csv", "xlsx"])
 
         st.subheader("👥 Delegation & Logistics")
