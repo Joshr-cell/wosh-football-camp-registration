@@ -190,18 +190,9 @@ with col2:
     st.markdown("### By Age Group")
     if total_regs > 0:
         ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
-      st.markdown("### By Age Group")
-if total_regs > 0:
-    ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
-    fig, ax = plt.subplots()
-    ag.plot(kind="bar", ax=ax, color="#004aad")
-    ax.set_xlabel("Age Group")
-    ax.set_ylabel("Teams")
-    ax.set_title("Teams per Age Group")
-    st.pyplot(fig)
-else:
-    st.info("No registrations yet")
-
+        ax.set_xlabel("Age Group")
+        ax.set_ylabel("Teams")
+        ax.set_title("Teams per Age Group")
         st.pyplot(fig)
     else:
         st.info("No registrations yet")
