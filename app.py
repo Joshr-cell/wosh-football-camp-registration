@@ -4,6 +4,7 @@ from datetime import date, datetime
 import uuid
 import os
 from urllib.parse import quote
+import matplotlib.pyplot as plt   # ✅ Added for charts
 
 # ---------- CONFIG ----------
 st.set_page_config(page_title="WOSH Tournament Registration",
@@ -28,7 +29,6 @@ def ensure_datafile():
         df.to_csv(DATA_FILE, index=False)
 
 def generate_code():
-    # short human-readable code
     return "WOSH-2025-" + uuid.uuid4().hex[:4].upper()
 
 def save_registration(entry_dict):
@@ -55,7 +55,6 @@ if os.path.exists(BACKGROUND_IMAGE):
         </style>
         """, unsafe_allow_html=True)
 else:
-    # fallback: colored header
     st.markdown("""
     <style>
     .card { background: linear-gradient(90deg,#004aad,#00bf72); color: white; padding: 16px; border-radius:12px;}
@@ -119,7 +118,6 @@ with col1:
         submit = st.form_submit_button("✅ Register Team")
 
     if submit:
-        # generate code and timestamp
         reg_code = generate_code()
         timestamp = datetime.now().isoformat(timespec='seconds')
 
@@ -161,7 +159,6 @@ with col1:
             "Player File": player_filename
         }
 
-        # Save entry
         save_registration(entry)
 
         # WhatsApp message with code (prefilled)
@@ -190,14 +187,14 @@ with col2:
     st.markdown("### By Age Group")
     if total_regs > 0:
         ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
-       ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
-fig, ax = plt.subplots()
-ag.plot(kind="bar", ax=ax)
-ax.set_xlabel("Age Group")
-ax.set_ylabel("Teams")
-ax.set_title("Teams per Age Group")
-st.pyplot(fig)
-
+        fig, ax = plt.subplots()
+        ag.plot(kind="bar", ax=ax)
+        ax.set_xlabel("Age Group")
+        ax.set_ylabel("Teams")
+        ax.set_title("Teams per Age Group")
+        st.pyplot(fig)
+    else:
+        st.info("No registrations yet")
 
     st.markdown("### Accommodation Breakdown")
     if total_regs > 0:
@@ -226,4 +223,5 @@ st.pyplot(fig)
                            mime="text/csv")
     else:
         st.info("No registrations available yet. Once coaches register, their data will appear here.")
+
 
