@@ -12,87 +12,79 @@ st.set_page_config(page_title="WOSH Tournament Registration",
 
 ADMIN_SECRET = "ole"  # <-- change to your own secret
 DATA_FILE = "tournament_registrations.csv"
-BACKGROUND_IMAGE = "background.jpg"   # <-- make sure this file exists
+BACKGROUND_IMAGE = "background.jpg"
 WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK"
 
 # ---------- CSS Styling ----------
-st.markdown(f"""
+st.markdown("""
 <style>
-/* Background image with overlay */
-.stApp {{
-    background: url("{BACKGROUND_IMAGE}");
-    background-size: cover;
+/* Background */
+.stApp {
+    background: linear-gradient(135deg, #004aad, #00bf72);
     background-attachment: fixed;
+    background-size: cover;
     color: white;
     font-family: 'Poppins', sans-serif;
-}}
-.stApp::before {{
-    content: "";
-    position: fixed;
-    top:0; left:0;
-    width:100%; height:100%;
-    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65));
-    z-index:-1;
-}}
+}
 
 /* Header Card */
-.header-card {{
-    background: rgba(0,0,0,0.75);
+.header-card {
+    background: rgba(0,0,0,0.6);
     border-radius: 18px;
     padding: 25px;
     text-align: center;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
     animation: slideDown 1s ease-out;
-}}
+}
 
 /* Forms */
 .stTextInput > div > div > input,
 .stTextArea textarea,
-.stSelectbox div[data-baseweb="select"] {{
+.stSelectbox div[data-baseweb="select"] {
     border-radius: 12px;
     padding: 8px;
     border: 2px solid #00e676;
-}}
+}
 
-.stButton > button {{
+.stButton > button {
     background: linear-gradient(90deg,#ff9800,#ff5722);
     color: white;
     font-weight: bold;
     border-radius: 12px;
     padding: 10px 18px;
     transition: transform 0.2s;
-}}
-.stButton > button:hover {{
+}
+.stButton > button:hover {
     transform: scale(1.05);
     background: linear-gradient(90deg,#ff5722,#e91e63);
-}}
+}
 
 /* Cards */
-.card {{
-    background: rgba(255,255,255,0.12);
+.card {
+    background: rgba(255,255,255,0.1);
     border-radius: 16px;
     padding: 20px;
     backdrop-filter: blur(6px);
-    box-shadow: 0px 6px 20px rgba(0,0,0,0.35);
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.25);
     animation: fadeIn 1.2s ease-in;
-}}
+}
 
 /* Metrics */
-[data-testid="stMetricValue"] {{
+[data-testid="stMetricValue"] {
     color: #ffeb3b;
     font-size: 2em;
     font-weight: bold;
-}}
+}
 
 /* Animations */
-@keyframes slideDown {{
-    from {{opacity:0; transform: translateY(-50px);}}
-    to {{opacity:1; transform: translateY(0);}}
-}}
-@keyframes fadeIn {{
-    from {{opacity:0;}}
-    to {{opacity:1;}}
-}}
+@keyframes slideDown {
+    from {opacity:0; transform: translateY(-50px);}
+    to {opacity:1; transform: translateY(0);}
+}
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -222,11 +214,9 @@ with col1:
         message = f"Hello! I have registered my team '{team_name}' for WOSH Camp. Code: {reg_code}"
         wa_text = f"https://wa.me/?text={quote(message)}"
 
-        # 🎉 Show success with balloons and trophy message
-        st.balloons()
-        st.success(f"🏆 Congratulations! Your team is registered. Code: {reg_code}")
-        st.markdown(f"[📲 Send confirmation on WhatsApp]({wa_text})", unsafe_allow_html=True)
-        st.markdown(f"[🔥 Join Camp WhatsApp Group]({WHATSAPP_INVITE_LINK})", unsafe_allow_html=True)
+        st.success(f"✅ Registered! Your code is {reg_code}")
+        st.markdown(f"[📲 Send confirmation on WhatsApp]({wa_text})")
+        st.markdown(f"[Join Camp WhatsApp Group]({WHATSAPP_INVITE_LINK})")
 
 with col2:
     st.markdown("<div class='card'>", unsafe_allow_html=True)
