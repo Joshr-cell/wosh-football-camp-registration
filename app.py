@@ -72,7 +72,7 @@ else:
 st.markdown("""
 <div style="padding:10px;">
   <div class="card">
-    <h1 style="margin:4px;">⚽ WOSH Football Mentorship Camp & Tournament</h1>
+    <h1 style="margin:4px;">⚽ WOSH • Football • Mentorship •camp• Tournament </h1>
     <p style="margin:0">Coach & Team Registration Portal — 3 Days, 2 Nights | Boys U10/U12/U14/U16</p>
   </div>
 </div>
