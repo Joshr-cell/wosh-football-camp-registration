@@ -139,7 +139,7 @@ with col1:
         team_name = st.text_input("Team / School / Club Name")
         age_group = st.selectbox("Age Group", ["U10", "U12", "U14", "U16", "All Categories"])
         num_players = st.number_input("Number of Players", min_value=5, max_value=25, value=12)
-        captain_name = st.text_input("Team Captain(s)")
+        captain_name = st.text_input("Team player names(s)")
         kit_home = st.text_input("Kit Color (Home)")
         kit_away = st.text_input("Kit Color (Away)")
         player_file = st.file_uploader("📎 Upload Players List (CSV/XLSX)", type=["csv", "xlsx"])
