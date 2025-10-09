@@ -189,14 +189,19 @@ with col2:
 
     st.markdown("### By Age Group")
     if total_regs > 0:
-        ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16" "all categories" ], fill_value=0)
+        ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
+        ax.set_xlabel("Age Group")
+        ax.set_ylabel("Teams")
+        ax.set_title("Teams per Age Group")
+        st.pyplot(fig)
     else:
         st.info("No registrations yet")
 
     st.markdown("### Accommodation Breakdown")
     if total_regs > 0:
         acc = df["Accommodation"].value_counts()
-   
+        fig2, ax2 = plt.subplots()
+        acc.plot(kind="pie", autopct="%1.0f%%", ax=ax2)
         ax2.set_ylabel("")
         st.pyplot(fig2)
     else:
