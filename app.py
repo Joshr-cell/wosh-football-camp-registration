@@ -195,7 +195,6 @@ with col2:
         ax.set_ylabel("Teams")
         ax.set_title("Teams per Age Group")
         st.pyplot(fig)
-    else:
         st.info("No registrations yet")
 
 
