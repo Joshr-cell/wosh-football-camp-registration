@@ -3,7 +3,6 @@ import pandas as pd
 from datetime import date, datetime
 import uuid
 import os
-import matplotlib.pyplot as plt
 from urllib.parse import quote
 
 # ---------- CONFIG ----------
