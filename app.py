@@ -3,7 +3,6 @@ import pandas as pd
 from datetime import date, datetime
 import uuid
 import os
-import base64
 from urllib.parse import quote
 
 # ---------- CONFIG ----------
@@ -16,31 +15,18 @@ DATA_FILE = "tournament_registrations.csv"
 BACKGROUND_IMAGE = "background.jpg"
 WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK"
 
-# ---------- Background Utility ----------
-def add_bg_from_local(image_file: str):
-    if os.path.exists(image_file):
-        with open(image_file, "rb") as f:
-            encoded = base64.b64encode(f.read()).decode()
-        st.markdown(
-            f"""
-            <style>
-            .stApp {{
-                background-image: url("data:image/jpg;base64,{encoded}");
-                background-size: cover;
-                background-repeat: no-repeat;
-                background-attachment: fixed;
-            }}
-            </style>
-            """,
-            unsafe_allow_html=True
-        )
-
-# Add background
-add_bg_from_local(BACKGROUND_IMAGE)
-
 # ---------- CSS Styling ----------
 st.markdown("""
 <style>
+/* Background */
+.stApp {
+    background: linear-gradient(135deg, #004aad, #00bf72);
+    background-attachment: fixed;
+    background-size: cover;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
 /* Header Card */
 .header-card {
     background: rgba(0,0,0,0.6);
@@ -99,11 +85,6 @@ st.markdown("""
     from {opacity:0;}
     to {opacity:1;}
 }
-@keyframes bounce {
-  0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
-  40% {transform: translateY(-20px);}
-  60% {transform: translateY(-10px);}
-}
 </style>
 """, unsafe_allow_html=True)
 
@@ -134,9 +115,8 @@ def read_data():
     return pd.read_csv(DATA_FILE)
 
 # ---------- Header ----------
-st.markdown(f"""
+st.markdown("""
 <div class="header-card">
-  <img src="football.gif" width="80" style="animation: bounce 2s infinite;">
   <h1>⚽ WOSH Tournament Registration</h1>
   <p>Boys U10 • U12 • U14 • U16 | 3 Days, 2 Nights | Football • Mentorship • Camp</p>
 </div>
@@ -234,9 +214,7 @@ with col1:
         message = f"Hello! I have registered my team '{team_name}' for WOSH Camp. Code: {reg_code}"
         wa_text = f"https://wa.me/?text={quote(message)}"
 
-        st.success(f"✅ Registered! Your code is *{reg_code}*")
-        st.balloons()
-        st.image("trophy.gif", width=200)  # spinning trophy GIF
+        st.success(f"✅ Registered! Your code is {reg_code}")
         st.markdown(f"[📲 Send confirmation on WhatsApp]({wa_text})")
         st.markdown(f"[Join Camp WhatsApp Group]({WHATSAPP_INVITE_LINK})")
 
