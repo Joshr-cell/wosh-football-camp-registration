@@ -4,21 +4,89 @@ from datetime import date, datetime
 import uuid
 import os
 from urllib.parse import quote
-import streamlit as st
-import pandas as pd
-import os
-
-# 🔑 Set your admin secret here
-ADMIN_SECRET = "ole"  # <-- change this to your own code
 
 # ---------- CONFIG ----------
 st.set_page_config(page_title="WOSH Tournament Registration",
                    page_icon="⚽",
                    layout="wide")
 
+ADMIN_SECRET = "ole"  # <-- change to your own secret
 DATA_FILE = "tournament_registrations.csv"
-BACKGROUND_IMAGE = "background.jpg"   # put your background image in the repo with this name
-WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK"  # <<-- Replace with your camp group invite link
+BACKGROUND_IMAGE = "background.jpg"
+WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK"
+
+# ---------- CSS Styling ----------
+st.markdown("""
+<style>
+/* Background */
+.stApp {
+    background: linear-gradient(135deg, #004aad, #00bf72);
+    background-attachment: fixed;
+    background-size: cover;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Header Card */
+.header-card {
+    background: rgba(0,0,0,0.6);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    animation: slideDown 1s ease-out;
+}
+
+/* Forms */
+.stTextInput > div > div > input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] {
+    border-radius: 12px;
+    padding: 8px;
+    border: 2px solid #00e676;
+}
+
+.stButton > button {
+    background: linear-gradient(90deg,#ff9800,#ff5722);
+    color: white;
+    font-weight: bold;
+    border-radius: 12px;
+    padding: 10px 18px;
+    transition: transform 0.2s;
+}
+.stButton > button:hover {
+    transform: scale(1.05);
+    background: linear-gradient(90deg,#ff5722,#e91e63);
+}
+
+/* Cards */
+.card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(6px);
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.25);
+    animation: fadeIn 1.2s ease-in;
+}
+
+/* Metrics */
+[data-testid="stMetricValue"] {
+    color: #ffeb3b;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {opacity:0; transform: translateY(-50px);}
+    to {opacity:1; transform: translateY(0);}
+}
+@keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+</style>
+""", unsafe_allow_html=True)
 
 # ---------- Utility ----------
 def ensure_datafile():
@@ -34,7 +102,6 @@ def ensure_datafile():
         df.to_csv(DATA_FILE, index=False)
 
 def generate_code():
-    # short human-readable code
     return "WOSH-2025-" + uuid.uuid4().hex[:4].upper()
 
 def save_registration(entry_dict):
@@ -47,69 +114,45 @@ def read_data():
     ensure_datafile()
     return pd.read_csv(DATA_FILE)
 
-# ---------- Background styling ----------
-if os.path.exists(BACKGROUND_IMAGE):
-    st.markdown(
-        f"""
-        <style>
-        .stApp {{
-            background-image: url('{BACKGROUND_IMAGE}');
-            background-size: cover;
-            background-position: top center;
-        }}
-        .card {{ background: rgba(255,255,255,0.92); border-radius: 12px; padding: 16px; }}
-        </style>
-        """, unsafe_allow_html=True)
-else:
-    # fallback: colored header
-    st.markdown("""
-    <style>
-    .card { background: linear-gradient(90deg,#004aad,#00bf72); color: white; padding: 16px; border-radius:12px;}
-    </style>
-    """, unsafe_allow_html=True)
-
 # ---------- Header ----------
 st.markdown("""
-<div style="padding:10px;">
-  <div class="card">
-    <h1 style="margin:4px;">⚽ WOSH • Football • Mentorship •camp• Tournament </h1>
-    <p style="margin:0">Coach & Team Registration Portal — 3 Days, 2 Nights | Boys U10/U12/U14/U16</p>
-  </div>
+<div class="header-card">
+  <h1>⚽ WOSH Tournament Registration</h1>
+  <p>Boys U10 • U12 • U14 • U16 | 3 Days, 2 Nights | Football • Mentorship • Camp</p>
 </div>
 """, unsafe_allow_html=True)
 
-# ---------- Main layout ----------
+# ---------- Layout ----------
 col1, col2 = st.columns([2, 1])
 
 with col1:
     with st.form("registration_form", clear_on_submit=False):
-        st.subheader("👤 TEAM INFORMATION ")
-        coach_name = st.text_input("Full Name", max_chars=80)
+        st.markdown("<div class='card'>", unsafe_allow_html=True)
+        st.subheader("👤 Team Information")
+        coach_name = st.text_input("Full Name")
         coach_email = st.text_input("Email")
         coach_phone = st.text_input("Phone Number (WhatsApp)")
         coaching_license = st.selectbox("Coaching License", ["None", "CAF D", "CAF C", "UEFA B", "UEFA A", "Other"])
-        experience = st.text_area("ABOUT YOUR TEAM", height=80)
+        experience = st.text_area("About Your Team")
 
-        st.subheader("🏆 Team Information")
+        st.subheader("🏆 Team Details")
         team_name = st.text_input("Team / School / Club Name")
-        age_group = st.selectbox("Age Group", ["U10", "U12", "U14", "U16" "all categories" ])
-        num_players = st.number_input("Number of Players", min_value=5, max_value=25, step=1, value=12)
-        captain_name = st.text_input("Team Captain Names")
+        age_group = st.selectbox("Age Group", ["U10", "U12", "U14", "U16", "All Categories"])
+        num_players = st.number_input("Number of Players", min_value=5, max_value=25, value=12)
+        captain_name = st.text_input("Team Captain(s)")
         kit_home = st.text_input("Kit Color (Home)")
         kit_away = st.text_input("Kit Color (Away)")
-
-        st.markdown("📎 Upload Players List (CSV or XLSX with columns: Name, DOB, Position) — optional")
-        player_file = st.file_uploader("Player List", type=["csv", "xlsx"])
+        player_file = st.file_uploader("📎 Upload Players List (CSV/XLSX)", type=["csv", "xlsx"])
 
         st.subheader("👥 Delegation & Logistics")
-        num_assistants = st.number_input("Number of Assistant Coaches/Staff", min_value=0, max_value=10, step=1)
-        physio = st.radio("Physiotherapist / Team Doctor", ["Yes", "No"])
-        parents = st.number_input("Number of Parents/Guardians traveling", min_value=0, max_value=30, step=1)
+        num_assistants = st.number_input("Assistant Coaches/Staff", min_value=0, max_value=10, step=1)
+        physio = st.radio("Physiotherapist / Doctor", ["Yes", "No"])
+        parents = st.number_input("Parents/Guardians", min_value=0, max_value=30, step=1)
         accommodation = st.radio("Accommodation Needed?", ["Yes", "No"])
-        accommodation_type = st.selectbox("Accommodation Preference", ["Dorms", "Hostels", "Hotel"])
+        accommodation_type = st.selectbox("Accommodation Type", ["Dorms", "Hostels", "Hotel"])
         transport = st.selectbox("Transport Arrangement", ["Own Bus", "Need Tournament Bus", "Not Sure"])
         meals = st.selectbox("Meal Preference", ["Regular", "Vegetarian", "Halal", "Other"])
-        special_needs = st.text_area("Special Needs (Medical, Dietary, etc.)")
+        special_needs = st.text_area("Special Needs")
 
         st.subheader("📅 Tournament Logistics")
         today = date.today()
@@ -117,20 +160,19 @@ with col1:
         departure_date = st.date_input("Departure Date", value=today)
 
         st.subheader("📞 Emergency Contact")
-        emergency_name = st.text_input("Emergency Contact Name")
-        emergency_phone = st.text_input("Emergency Contact Phone")
+        emergency_name = st.text_input("Contact Name")
+        emergency_phone = st.text_input("Contact Phone")
 
-        consent = st.checkbox("I consent to media (photos/videos) for camp promotion.", value=True)
+        consent = st.checkbox("I consent to media (photos/videos) use.", value=True)
 
         submit = st.form_submit_button("✅ Register Team")
+        st.markdown("</div>", unsafe_allow_html=True)
 
     if submit:
-        # generate code and timestamp
         reg_code = generate_code()
         timestamp = datetime.now().isoformat(timespec='seconds')
-
-        # save uploaded player file (optional)
         player_filename = ""
+
         if player_file is not None:
             pfname = f"players_{reg_code}.{player_file.name.split('.')[-1]}"
             with open(pfname, "wb") as f:
@@ -167,54 +209,40 @@ with col1:
             "Player File": player_filename
         }
 
-        # Save entry
         save_registration(entry)
 
-        # WhatsApp message with code (prefilled)
-        message = (f"Hello! I have registered my team '{team_name}' for the WOSH Camp. "
-                   f"My registration code is {reg_code}. Please add us to the camp group.")
+        message = f"Hello! I have registered my team '{team_name}' for WOSH Camp. Code: {reg_code}"
         wa_text = f"https://wa.me/?text={quote(message)}"
 
         st.success(f"✅ Registered! Your code is *{reg_code}*")
-        st.write("Save this code — you'll need it at check-in and for admin communication.")
-        st.markdown(f"[Open WhatsApp to send join message]({wa_text}) 📲 (or use the group invite link below)")
-
-        if WHATSAPP_INVITE_LINK == "https://chat.whatsapp.com/YOUR_INVITE_LINK":
-            st.warning("⚠ Replace WHATSAPP_INVITE_LINK in app.py with the real group invite link so coaches can join directly.")
-        else:
-            st.markdown(f"*Join camp WhatsApp group:* [Open Group Invite]({WHATSAPP_INVITE_LINK})")
+        st.markdown(f"[📲 Send confirmation on WhatsApp]({wa_text})")
+        st.markdown(f"[Join Camp WhatsApp Group]({WHATSAPP_INVITE_LINK})")
 
 with col2:
-    st.subheader("Live Registration Stats")
+    st.markdown("<div class='card'>", unsafe_allow_html=True)
+    st.subheader("📊 Live Stats")
     df = read_data()
     total_regs = len(df)
-    total_teams = total_regs
     total_players = df["Players Count"].sum() if total_regs > 0 else 0
-    st.metric("Total Registered Teams", total_teams)
-    st.metric("Total Players (sum)", total_players)
+    st.metric("Registered Teams", total_regs)
+    st.metric("Total Players", total_players)
+    st.markdown("</div>", unsafe_allow_html=True)
 
-    st.markdown("---")
-    st.subheader("Admin Tools (Restricted)")
-
-    admin_code = st.text_input("Enter Admin Code to access tools:", type="password")
-
+    st.markdown("<div class='card'>", unsafe_allow_html=True)
+    st.subheader("🔐 Admin Tools")
+    admin_code = st.text_input("Enter Admin Code:", type="password")
     if admin_code == ADMIN_SECRET:
         st.success("✅ Admin Access Granted")
-        if st.button("Reload Data"):
-            st.experimental_rerun()
-
         df = read_data()
         if len(df) > 0:
-            st.write("Preview latest registrations")
             st.dataframe(df.tail(50))
-
             csv = df.to_csv(index=False).encode('utf-8')
-            st.download_button("⬇ Download all registrations (CSV)",
-                               data=csv,
-                               file_name="tournament_registrations.csv",
-                               mime="text/csv")
+            st.download_button("⬇ Download All Registrations", data=csv,
+                               file_name="tournament_registrations.csv", mime="text/csv")
         else:
-            st.info("No registrations available yet. Once coaches register, their data will appear here.")
+            st.info("No registrations yet.")
     else:
-        st.warning("🔒 Admin tools are restricted. Enter the correct code to access.")
+        st.warning("🔒 Enter correct code to access.")
+    st.markdown("</div>", unsafe_allow_html=True)
+
 
