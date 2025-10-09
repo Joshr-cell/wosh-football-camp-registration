@@ -18,7 +18,7 @@ WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK"
 # ---------- CSS Styling ----------
 st.markdown(f"""
 <style>
-/* Background image */
+/* Background image with overlay */
 .stApp {{
     background: url("{BACKGROUND_IMAGE}");
     background-size: cover;
@@ -26,20 +26,18 @@ st.markdown(f"""
     color: white;
     font-family: 'Poppins', sans-serif;
 }}
-
-/* Overlay for better text visibility */
 .stApp::before {{
     content: "";
     position: fixed;
     top:0; left:0;
     width:100%; height:100%;
-    background: rgba(0,0,0,0.55);
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65));
     z-index:-1;
 }}
 
 /* Header Card */
 .header-card {{
-    background: rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.75);
     border-radius: 18px;
     padding: 25px;
     text-align: center;
@@ -224,7 +222,7 @@ with col1:
         message = f"Hello! I have registered my team '{team_name}' for WOSH Camp. Code: {reg_code}"
         wa_text = f"https://wa.me/?text={quote(message)}"
 
-        # 🎉 Show success with fireworks/trophy animation
+        # 🎉 Show success with balloons and trophy message
         st.balloons()
         st.success(f"🏆 Congratulations! Your team is registered. Code: {reg_code}")
         st.markdown(f"[📲 Send confirmation on WhatsApp]({wa_text})", unsafe_allow_html=True)
@@ -256,5 +254,6 @@ with col2:
     else:
         st.warning("🔒 Enter correct code to access.")
     st.markdown("</div>", unsafe_allow_html=True)
+
 
 
