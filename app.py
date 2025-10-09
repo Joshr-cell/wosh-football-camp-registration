@@ -186,17 +186,17 @@ with col2:
     total_players = df["Players Count"].sum() if total_regs > 0 else 0
     st.metric("Total Registered Teams", total_teams)
     st.metric("Total Players (sum)", total_players)
-      st.markdown("### By Age Group")
+
+    st.markdown("### By Age Group")
     if total_regs > 0:
         ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
-        fig, ax = plt.subplots()
-        ag.plot(kind="bar", ax=ax, color="#004aad")
-        ax.set_xlabel("Age Group")
-        ax.set_ylabel("Teams")
-        ax.set_title("Teams per Age Group")
-        st.pyplot(fig)
-        st.info("No registrations yet")
-
+       ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
+fig, ax = plt.subplots()
+ag.plot(kind="bar", ax=ax)
+ax.set_xlabel("Age Group")
+ax.set_ylabel("Teams")
+ax.set_title("Teams per Age Group")
+st.pyplot(fig)
 
 
     st.markdown("### Accommodation Breakdown")
