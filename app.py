@@ -230,9 +230,21 @@ with col2:
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown("<div class='card'>", unsafe_allow_html=True)
-    st.subheader("🔐 Admin Tools")
-    admin_code = st.text_input("Enter Admin Code:", type="password")
-    if admin_code == ADMIN_SECRET:
+        st.subheader("🔐 Admin Tools")
+
+    # Keep track of login state
+    if "admin_access" not in st.session_state:
+        st.session_state.admin_access = False
+
+    if not st.session_state.admin_access:
+        admin_code = st.text_input("Enter Admin Code:", type="password")
+        if st.button("Login"):
+            if admin_code == ADMIN_SECRET:
+                st.session_state.admin_access = True
+                st.success("✅ Admin Access Granted")
+            else:
+                st.error("❌ Wrong code, try again.")
+    else:
         st.success("✅ Admin Access Granted")
         df = read_data()
         if len(df) > 0:
@@ -242,8 +254,10 @@ with col2:
                                file_name="tournament_registrations.csv", mime="text/csv")
         else:
             st.info("No registrations yet.")
-    else:
-        st.warning("🔒 Enter correct code to access.")
+
+        if st.button("🔒 Logout"):
+            st.session_state.admin_access = False
+
     st.markdown("</div>", unsafe_allow_html=True)
 
 
