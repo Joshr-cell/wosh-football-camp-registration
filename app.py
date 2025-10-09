@@ -196,7 +196,6 @@ with col2:
     st.markdown("### Accommodation Breakdown")
     if total_regs > 0:
         acc = df["Accommodation"].value_counts()
-        fig2, ax2 = plt.subplots()
         acc.plot(kind="pie", autopct="%1.0f%%", ax=ax2)
         ax2.set_ylabel("")
         st.pyplot(fig2)
