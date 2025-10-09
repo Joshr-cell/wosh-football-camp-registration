@@ -11,7 +11,7 @@ st.set_page_config(page_title="WOSH Tournament Registration",
                    page_icon="⚽",
                    layout="wide")
 
-ADMIN_SECRET = "ole"  # <-- change to your own secret
+ADMIN_SECRET = "JOSHU WOSH"  # <-- change to your own secret
 DATA_FILE = "tournament_registrations.csv"
 BACKGROUND_IMAGE = "background.jpg"
 WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK"
