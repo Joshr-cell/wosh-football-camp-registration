@@ -4,14 +4,13 @@ from datetime import date, datetime
 import uuid
 import os
 from urllib.parse import quote
-# CSV file for saving registrations
-DATA_FILE = "registrations.csv"
+
 # ---------- CONFIG ----------
 st.set_page_config(page_title="WOSH Tournament Registration",
                    page_icon="⚽",
                    layout="wide")
 
-ADMIN_SECRET = "JOSHU WOSH"  # <-- change to your own secret
+ADMIN_SECRET = "ole"  # <-- change to your own secret
 DATA_FILE = "tournament_registrations.csv"
 BACKGROUND_IMAGE = "background.jpg"
 WHATSAPP_INVITE_LINK = "https://chat.whatsapp.com/YOUR_INVITE_LINK"
@@ -230,21 +229,9 @@ with col2:
     st.markdown("</div>", unsafe_allow_html=True)
 
     st.markdown("<div class='card'>", unsafe_allow_html=True)
-           st.subheader("🔐 Admin Tools")
-
-    # Keep track of login state
-    if "admin_access" not in st.session_state:
-        st.session_state.admin_access = False
-
-    if not st.session_state.admin_access:
-        admin_code = st.text_input("Enter Admin Code:", type="password")
-        if st.button("Login"):
-            if admin_code == ADMIN_SECRET:
-                st.session_state.admin_access = True
-                st.success("✅ Admin Access Granted")
-            else:
-                st.error("❌ Wrong code, try again.")
-    else:
+    st.subheader("🔐 Admin Tools")
+    admin_code = st.text_input("Enter Admin Code:", type="password")
+    if admin_code == ADMIN_SECRET:
         st.success("✅ Admin Access Granted")
         df = read_data()
         if len(df) > 0:
@@ -254,11 +241,7 @@ with col2:
                                file_name="tournament_registrations.csv", mime="text/csv")
         else:
             st.info("No registrations yet.")
-
-        if st.button("🔒 Logout"):
-            st.session_state.admin_access = False
-
-
+    else:
+        st.warning("🔒 Enter correct code to access.")
     st.markdown("</div>", unsafe_allow_html=True)
-
 
