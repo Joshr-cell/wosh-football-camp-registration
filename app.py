@@ -168,7 +168,6 @@ with col1:
         # WhatsApp message with code (prefilled)
         message = (f"Hello! I have registered my team '{team_name}' for the WOSH Camp. "
                    f"My registration code is {reg_code}. Please add us to the camp group.")
-        wa_url = f"{WHATSAPP_INVITE_LINK}"
         wa_text = f"https://wa.me/?text={quote(message)}"
 
         st.success(f"✅ Registered! Your code is **{reg_code}**")
@@ -191,7 +190,7 @@ with col2:
 
     st.markdown("### By Age Group")
     if total_regs > 0:
-        ag = df["Age Group"].value_counts().reindex(["U10","U12","U14","U16"], fill_value=0)
+        ag = df["Age Group"].value_counts().reindex(["U10", "U12", "U14", "U16"], fill_value=0)
         fig, ax = plt.subplots()
         ag.plot(kind="bar", ax=ax)
         ax.set_xlabel("Age Group")
@@ -205,18 +204,30 @@ with col2:
     if total_regs > 0:
         acc = df["Accommodation"].value_counts()
         fig2, ax2 = plt.subplots()
-        acc.plot(kind="pie", autopct=\"%1.0f%%\", ax=ax2)
-        ax2.set_ylabel(\"\"\")\n        st.pyplot(fig2)\n\n    st.markdown(\"---\")\n    st.subheader(\"Admin Tools\")\n    if st.button(\"Reload Data\"):\n        st.experimental_rerun()\n\n    df = read_data()\n    if len(df) > 0:\n        st.write(\"Preview latest registrations\")\n        st.dataframe(df.tail(50))\n\n        csv = df.to_csv(index=False).encode('utf-8')\n        st.download_button(\"⬇️ Download all registrations (CSV)\", data=csv, file_name=\"tournament_registrations.csv\", mime=\"text/csv\")\n    else:\n        st.info(\"No registrations available yet. Once coaches register, their data will appear here.\")"} ```  
+        acc.plot(kind="pie", autopct="%1.0f%%", ax=ax2)
+        ax2.set_ylabel("")
+        st.pyplot(fig2)
+    else:
+        st.info("No registrations yet")
 
----
+    st.markdown("---")
+    st.subheader("Admin Tools")
+    if st.button("Reload Data"):
+        st.experimental_rerun()
 
-✅ This will run without errors.  
-- Coaches register via a **form**.  
-- Data is saved into `tournament_registrations.csv`.  
-- You get **live stats + charts**.  
-- Admins can **download CSV** and preview the latest registrations.  
+    df = read_data()
+    if len(df) > 0:
+        st.write("Preview latest registrations")
+        st.dataframe(df.tail(50))
 
-Do you also want me to add a **search/filter function** for admins (e.g., search by team name or reg code)?
+        csv = df.to_csv(index=False).encode('utf-8')
+        st.download_button("⬇️ Download all registrations (CSV)",
+                           data=csv,
+                           file_name="tournament_registrations.csv",
+                           mime="text/csv")
+    else:
+        st.info("No registrations available yet. Once coaches register, their data will appear here.")
+
 
 
 
