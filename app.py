@@ -4,9 +4,6 @@ from datetime import date, datetime
 import uuid
 import os
 from urllib.parse import quote
-# 🔑 Set your admin secret here
-ADMIN_SECRET = "OLE"  # <-- change this to your own code
-
 # CSV file for saving registrations
 DATA_FILE = "registrations.csv"
 # ---------- CONFIG ----------
