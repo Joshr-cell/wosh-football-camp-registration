@@ -186,21 +186,29 @@ with col2:
     total_players = df["Players Count"].sum() if total_regs > 0 else 0
     st.metric("Total Registered Teams", total_teams)
     st.metric("Total Players (sum)", total_players)
+
     st.markdown("---")
-    st.subheader("Admin Tools")
-    if st.button("Reload Data"):
-        st.experimental_rerun()
+    st.subheader("Admin Tools (Restricted)")
 
-    df = read_data()
-    if len(df) > 0:
-        st.write("Preview latest registrations")
-        st.dataframe(df.tail(50))
+    admin_code = st.text_input("Enter Admin Code to access tools:", type="password")
 
-        csv = df.to_csv(index=False).encode('utf-8')
-        st.download_button("⬇ Download all registrations (CSV)",
-                           data=csv,
-                           file_name="tournament_registrations.csv",
-                           mime="text/csv")
+    if admin_code == ADMIN_SECRET:
+        st.success("✅ Admin Access Granted")
+        if st.button("Reload Data"):
+            st.experimental_rerun()
+
+        df = read_data()
+        if len(df) > 0:
+            st.write("Preview latest registrations")
+            st.dataframe(df.tail(50))
+
+            csv = df.to_csv(index=False).encode('utf-8')
+            st.download_button("⬇ Download all registrations (CSV)",
+                               data=csv,
+                               file_name="tournament_registrations.csv",
+                               mime="text/csv")
+        else:
+            st.info("No registrations available yet. Once coaches register, their data will appear here.")
     else:
-        st.info("No registrations available yet. Once coaches register, their data will appear here.")
+        st.warning("🔒 Admin tools are restricted. Enter the correct code to access.")
 
