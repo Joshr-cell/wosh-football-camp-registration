@@ -4,7 +4,7 @@ from datetime import date, datetime
 import uuid
 import os
 from urllib.parse import quote
-import matplotlib.pyplot as plt   # ✅ Added for charts
+  # ✅ Added for charts
 
 # ---------- CONFIG ----------
 st.set_page_config(page_title="WOSH Tournament Registration",
